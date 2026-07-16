@@ -199,7 +199,8 @@
   .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
   @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
   .about-text p{color:var(--ink-dim); margin-bottom:16px; max-width:58ch;}
-  .stat-block{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .stat-block{display:grid; grid-template-columns:1fr; gap:14px;}
+  @media (min-width:500px){.stat-block{grid-template-columns:repeat(3, 1fr);}}
   .stat{
     background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px;
     position:relative; overflow:hidden;
@@ -350,7 +351,7 @@
       <h1>I find the bugs<br><span class="accent">before</span> your users <span class="dim">do();</span></h1>
       <p class="hero-lead">
         <b>Muttu Kanabur</b> — SDET at IBM, building test automation frameworks in Java, Selenium
-        and Playwright for enterprise-scale retail systems. Based in Bengaluru, India.
+        and Playwright for enterprise-scale retail systems. Based in Mysuru, India.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:muttubk140601@gmail.com">▸ Email me</a>
@@ -399,8 +400,7 @@
         <div class="stat-block">
           <div class="stat"><span class="stat-num">2+</span><span class="stat-label">years_in_automation</span></div>
           <div class="stat"><span class="stat-num">100+</span><span class="stat-label">regression_cases</span></div>
-          <div class="stat"><span class="stat-num">3</span><span class="stat-label">apps_owned</span></div>
-          <div class="stat"><span class="stat-num">0</span><span class="stat-label">escalations_on_gk_pos</span></div>
+          <div class="stat"><span class="stat-num">0</span><span class="stat-label">client_escalations</span></div>
         </div>
       </div>
     </div>
