@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muttu Kanabur — SDET, Quality Engineering</title>
+<meta name="description" content="Portfolio of Muttu Kanabur, SDET specializing in Java, Selenium, Playwright and TestNG automation frameworks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F4EF;
+    --bg-alt:#E9ECE4;
+    --card:#FFFFFF;
+    --ink:#14181A;
+    --ink-soft:#525D57;
+    --accent:#2F6F5E;
+    --accent-dim:#DCE8E2;
+    --warm:#C98A2B;
+    --warm-dim:#F3E4C8;
+    --line:#D4D9CF;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --disp: 'Space Grotesk', var(--sans);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(242,244,239,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .brand span{color:var(--accent);}
+  .toplinks{
+    display:flex;
+    gap:24px;
+    font-family:var(--mono);
+    font-size:13px;
+  }
+  .toplinks a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color 0.15s, border-color 0.15s;
+  }
+  .toplinks a:hover{color:var(--accent); border-color:var(--accent);}
+  .toplinks .resume-link{
+    color:var(--accent);
+    font-weight:600;
+  }
+  @media (max-width:640px){
+    .toplinks a:not(.resume-link){display:none;}
+    .topbar-inner{padding:14px 20px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 72px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero{padding:48px 0 56px;}
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--accent);
+    border-radius:50%;
+    display:inline-block;
+    box-shadow:0 0 0 3px var(--accent-dim);
+  }
+
+  h1{
+    font-family:var(--disp);
+    font-weight:700;
+    font-size:clamp(2.2rem, 4.4vw, 3.4rem);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--accent);
+  }
+
+  .hero-lead{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:500;
+    padding:12px 20px;
+    border-radius:3px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    border:1px solid transparent;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--bg);
+  }
+  .btn-primary:hover{box-shadow:0 6px 16px rgba(20,24,26,0.25);}
+  .btn-ghost{
+    border-color:var(--line);
+    color:var(--ink);
+    background:var(--card);
+  }
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* ---------- Terminal panel ---------- */
+  .term{
+    background:var(--ink);
+    color:#E7ECE8;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(20,24,26,0.45);
+    border:1px solid #26302B;
+  }
+  .term-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    background:#1B211E;
+    border-bottom:1px solid #26302B;
+  }
+  .term-dot{width:10px; height:10px; border-radius:50%;}
+  .term-dot.r{background:#C9605A;}
+  .term-dot.y{background:#D9A441;}
+  .term-dot.g{background:#4F9B7F;}
+  .term-title{
+    font-family:var(--mono);
+    font-size:12px;
+    color:#8A9690;
+    margin-left:6px;
+  }
+  .term-body{
+    padding:22px 20px 26px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.9;
+    min-height:340px;
+  }
+  .term-line{opacity:0; transform:translateY(4px); animation:tin 0.4s ease forwards;}
+  .term-prompt{color:#6FA893;}
+  .term-comment{color:#8A9690;}
+  .term-pass{color:#7CC4A6;}
+  .term-pass::before{content:"✓ "; color:#7CC4A6;}
+  .term-summary{color:#D9A441; margin-top:6px; display:block;}
+  .cursor{
+    display:inline-block;
+    width:7px; height:14px;
+    background:#7CC4A6;
+    margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+    vertical-align:middle;
+  }
+  @keyframes tin{to{opacity:1; transform:translateY(0);}}
+  @keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+
+  /* ---------- Section shell ---------- */
+  section{padding:64px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+  }
+  .section-tag{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  h2{
+    font-family:var(--disp);
+    font-size:clamp(1.5rem, 2.6vw, 2rem);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--ink-soft); margin-bottom:16px; max-width:56ch;}
+  .stat-block{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px;
+  }
+  .stat-num{
+    font-family:var(--disp);
+    font-size:1.9rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .stat-label{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:4px;
+    display:block;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  @media (max-width:900px){.skills-grid{grid-template-columns:repeat(2, 1fr);}}
+  @media (max-width:600px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px;
+  }
+  .skill-card h3{
+    font-family:var(--mono);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-family:var(--mono);
+    font-size:12.5px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:5px 10px;
+    border-radius:3px;
+  }
+
+  /* ---------- Experience ---------- */
+  .company-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .company-head h3{
+    font-family:var(--disp);
+    font-size:1.3rem;
+    font-weight:600;
+  }
+  .company-meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .company-sub{
+    color:var(--ink-soft);
+    margin-bottom:36px;
+    max-width:60ch;
+  }
+
+  .suite{
+    border-left:2px solid var(--line);
+    padding-left:28px;
+    position:relative;
+    margin-bottom:36px;
+  }
+  .suite:last-child{margin-bottom:0;}
+  .suite::before{
+    content:"";
+    position:absolute;
+    left:-7px; top:2px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--card);
+    border:2px solid var(--accent);
+  }
+  .suite-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:6px;
+    display:block;
+  }
+  .suite h4{
+    font-family:var(--disp);
+    font-size:1.15rem;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .suite-dates{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+    display:block;
+  }
+  .suite-desc{
+    color:var(--ink-soft);
+    max-width:66ch;
+    margin-bottom:14px;
+    font-size:0.96rem;
+  }
+  .suite ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .suite li{
+    padding-left:20px;
+    position:relative;
+    color:var(--ink);
+    font-size:0.96rem;
+    max-width:70ch;
+  }
+  .suite li::before{
+    content:"›";
+    position:absolute;
+    left:0;
+    color:var(--warm);
+    font-weight:600;
+  }
+  .suite-more{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--accent);
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:10px 0 0;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .suite-extra{display:none;}
+  .suite-extra.open{display:flex;}
+
+  /* ---------- Education / Certs ---------- */
+  .edu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:800px){.edu-grid{grid-template-columns:1fr;}}
+  .edu-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px;
+  }
+  .edu-card h3{
+    font-family:var(--disp);
+    font-size:1.1rem;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .edu-card .meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:2px;
+  }
+  .cert-list{margin-top:18px; display:flex; flex-direction:column; gap:10px;}
+  .cert-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 12px;
+    background:var(--bg-alt);
+    border-radius:4px;
+    font-size:0.92rem;
+  }
+  .cert-year{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--accent);
+    background:var(--accent-dim);
+    padding:3px 8px;
+    border-radius:3px;
+  }
+  .lang-row{display:flex; gap:22px; margin-top:18px; flex-wrap:wrap;}
+  .lang{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+  .lang b{color:var(--ink); font-family:var(--sans); font-weight:600;}
+
+  /* ---------- Contact / Footer ---------- */
+  .contact{
+    background:var(--ink);
+    color:var(--bg);
+    padding:72px 0 40px;
+    margin-top:40px;
+  }
+  .contact h2{color:var(--bg);}
+  .contact .section-tag{color:#8A9690;}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  @media (max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-lead{
+    font-size:1.15rem;
+    max-width:44ch;
+    color:#D6DDD8;
+    margin-bottom:28px;
+  }
+  .contact-links{display:flex; flex-direction:column; gap:14px;}
+  .contact-links a{
+    font-family:var(--mono);
+    font-size:14px;
+    text-decoration:none;
+    color:#E7ECE8;
+    border-bottom:1px solid #33403A;
+    padding-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    transition:color 0.15s;
+  }
+  .contact-links a:hover{color:#7CC4A6;}
+  .contact-links span.k{color:#8A9690;}
+  .footer-bottom{
+    margin-top:56px;
+    padding-top:24px;
+    border-top:1px solid #26302B;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:#8A9690;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">muttu<span>.</span>kanabur</div>
+    <nav class="toplinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#education">education</a>
+      <a class="resume-link" href="Muttu_Kanabur_Resume.pdf" target="_blank" rel="noopener">résumé ↓</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">available for opportunities</div>
+      <h1>I find the bugs<br>before your <em>users</em> do.</h1>
+      <p class="hero-lead">
+        Muttu Kanabur — SDET at IBM, building test automation frameworks in Java, Selenium and Playwright
+        for enterprise-scale retail systems. Bengaluru, India.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:muttubk140601@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/muttu-kanabur-337a36136" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="Muttu_Kanabur_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+      </div>
+    </div>
+
+    <div class="term" role="img" aria-label="Terminal showing a passing test suite summarizing Muttu's core skills">
+      <div class="term-head">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">suite: muttu_kanabur.spec</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>About</h2>
+        <span class="section-tag">01 / summary</span>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>
+            I'm a results-driven SDET with 2+ years designing and running test automation frameworks
+            for large, live production systems. My day-to-day sits at the intersection of Java and
+            Selenium WebDriver, with hands-on Playwright work underway, and a Page Object Model
+            discipline that keeps regression suites maintainable as applications grow.
+          </p>
+          <p>
+            Since March 2024 I've worked inside IBM's Bell Canada Enterprises engagement, moving from
+            supporting a single test module to owning full applications end-to-end — coordinating
+            releases, mentoring QA members, and being the person a client calls when a deployment is
+            on the line.
+          </p>
+        </div>
+        <div class="stat-block">
+          <div class="stat"><span class="stat-num">2+</span><span class="stat-label">years in test automation</span></div>
+          <div class="stat"><span class="stat-num">100+</span><span class="stat-label">regression cases automated</span></div>
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">Bell Canada applications owned</span></div>
+          <div class="stat"><span class="stat-num">0</span><span class="stat-label">client escalations on GK POS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Technical skills</h2>
+        <span class="section-tag">02 / coverage</span>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-card">
+          <h3>Automation &amp; Testing</h3>
+          <div class="pill-row">
+            <span class="pill">Java</span><span class="pill">Selenium WebDriver</span>
+            <span class="pill">Playwright</span><span class="pill">TestNG</span>
+            <span class="pill">Page Object Model</span><span class="pill">Data-Driven Testing</span>
+            <span class="pill">IQP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Testing Types</h3>
+          <div class="pill-row">
+            <span class="pill">Regression</span><span class="pill">End-to-End</span>
+            <span class="pill">Smoke &amp; Sanity</span><span class="pill">Manual</span>
+            <span class="pill">Web / Mobile / Desktop</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Defect &amp; Test Mgmt</h3>
+          <div class="pill-row">
+            <span class="pill">JIRA</span><span class="pill">TFS</span>
+            <span class="pill">Test Planning</span><span class="pill">Case Design</span>
+            <span class="pill">Execution &amp; Maintenance</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Agile &amp; Collaboration</h3>
+          <div class="pill-row">
+            <span class="pill">Scrum</span><span class="pill">Stand-ups</span>
+            <span class="pill">Sprint Reviews</span><span class="pill">Retrospectives</span>
+            <span class="pill">User Story Analysis</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Tools &amp; Version Control</h3>
+          <div class="pill-row">
+            <span class="pill">Git</span><span class="pill">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Web Development</h3>
+          <div class="pill-row">
+            <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span>
+            <span class="pill">React.js</span><span class="pill">Node.js</span><span class="pill">Express.js</span>
+            <span class="pill">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Cloud &amp; AI</h3>
+          <div class="pill-row">
+            <span class="pill">AWS</span><span class="pill">IBM watsonx</span><span class="pill">Generative AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Experience</h2>
+        <span class="section-tag">03 / assignments</span>
+      </div>
+
+      <div class="reveal">
+        <div class="company-head">
+          <h3>IBM India Pvt. Ltd.</h3>
+          <span class="company-meta">Quality Engineer — Full Stack (SDET)</span>
+        </div>
+        <p class="company-sub">Mar 2024 – Present · Bengaluru, India. Engaged on the Bell Canada Enterprises account across three assignments, each expanding in scope and ownership.</p>
+
+        <div class="suite">
+          <span class="suite-tag">Suite 03 — Current</span>
+          <h4>Release Regression — SingleView &amp; UXP</h4>
+          <span class="suite-dates">March 2026 – Present</span>
+          <p class="suite-desc">
+            Multi-application QA workstream running regression across several Bell Canada
+            applications for every monthly deployment, hotfix, pricing validation and bot-manager
+            release.
+          </p>
+          <ul>
+            <li>Sole module owner for SingleView and UXP, with end-to-end accountability across every deployment environment</li>
+            <li>Run automation testing on IBM's IQP, managing execution, defect triage and resolution tracking through sign-off</li>
+            <li>Building Playwright automation for UXP, leading the migration of test coverage from IQP to Playwright</li>
+            <li class="suite-extra">Supporting teammates once my own module testing wraps, to reduce overall team testing time</li>
+            <li class="suite-extra">Acting as backup owner for any application when its module owner is unavailable</li>
+            <li class="suite-extra">Coordinating minor mid-week deployments alongside the regular monthly release cycle</li>
+          </ul>
+          <button class="suite-more" data-target="0">show more ↓</button>
+        </div>
+
+        <div class="suite">
+          <span class="suite-tag">Suite 02</span>
+          <h4>GK POS — Point of Sale</h4>
+          <span class="suite-dates">November 2025 – March 2026</span>
+          <p class="suite-desc">
+            Next-generation POS replacing the legacy OneView Retail system, running in its own secured
+            environment across Bell Canada's retail network.
+          </p>
+          <ul>
+            <li>Led end-to-end manual regression as QA point of contact for the client, owning delivery quality and timelines</li>
+            <li>Managed and mentored a QA team as the most experienced resource on the application</li>
+            <li>Designed regression test cases from the existing CMO POS system for full functional and edge-case coverage</li>
+            <li class="suite-extra">Grew from support team member to lead of the entire testing workstream</li>
+            <li class="suite-extra">Delivered every sign-off on schedule with zero client escalations</li>
+            <li class="suite-extra">Ran daily defect triage calls and syncs directly with client stakeholders</li>
+          </ul>
+          <button class="suite-more" data-target="1">show more ↓</button>
+        </div>
+
+        <div class="suite">
+          <span class="suite-tag">Suite 01</span>
+          <h4>CEO Seamless Retail X-Sell Experience</h4>
+          <span class="suite-dates">March 2024 – October 2025</span>
+          <p class="suite-desc">
+            Bell Canada's physical retail network, covering mobile, internet, TV and home phone sales
+            across hundreds of stores.
+          </p>
+          <ul>
+            <li>Built a Java-Selenium automation framework on the Page Object Model for maintainability and reuse</li>
+            <li>Automated 100+ regression cases for key retail flows, cutting manual QA cycle time</li>
+            <li>Wrote data-driven TestNG scripts for parameterized execution across data sets and environments</li>
+            <li class="suite-extra">Reviewed user stories and acceptance criteria to design functional, integration and edge-case test plans</li>
+            <li class="suite-extra">Tested manually across web, mobile and desktop, logging and tracking defects in JIRA and TFS</li>
+            <li class="suite-extra">Partnered with product owners, BAs, developers and scrum masters through every Agile ceremony</li>
+          </ul>
+          <button class="suite-more" data-target="2">show more ↓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Education &amp; certifications</h2>
+        <span class="section-tag">04 / credentials</span>
+      </div>
+      <div class="edu-grid reveal">
+        <div class="edu-card">
+          <h3>KLE Institute of Technology</h3>
+          <div class="meta">B.E., Computer Science &amp; Engineering</div>
+          <div class="meta">Hubli, Karnataka, India · 2019 – 2023</div>
+          <div class="lang-row">
+            <span class="lang"><b>English</b> — Fluent</span>
+            <span class="lang"><b>Kannada</b> — Fluent</span>
+            <span class="lang"><b>Hindi</b> — Proficient</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <h3>Certifications</h3>
+          <div class="cert-list">
+            <div class="cert-row"><span>Microsoft Certified: Azure AI Fundamentals</span><span class="cert-year">2025</span></div>
+            <div class="cert-row"><span>AWS Certified Cloud Practitioner</span><span class="cert-year">2025</span></div>
+            <div class="cert-row"><span>IBM Generative &amp; Agentic AI Foundation</span><span class="cert-year">2024</span></div>
+            <div class="cert-row"><span>IBM Agile Explorer</span><span class="cert-year">2024</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <div class="section-head reveal" style="border-color:#26302B;">
+      <h2>Get in touch</h2>
+      <span class="section-tag">05 / contact</span>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <p class="contact-lead">
+          Open to SDET and quality engineering roles where I can build automation from the
+          ground up. If your team ships often and wants confidence before every release,
+          I'd like to talk.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:muttubk140601@gmail.com"><span class="k">email</span> muttubk140601@gmail.com</a>
+        <a href="tel:+919148301235"><span class="k">phone</span> +91 91483 01235</a>
+        <a href="https://www.linkedin.com/in/muttu-kanabur-337a36136" target="_blank" rel="noopener"><span class="k">linkedin</span> /in/muttu-kanabur</a>
+        <a href="Muttu_Kanabur_Resume.pdf" target="_blank" rel="noopener"><span class="k">résumé</span> download PDF ↓</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Bengaluru, India</span>
+      <span>Built by Muttu Kanabur</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // --- Terminal typing sequence ---
+  const lines = [
+    { type:'prompt', text:'$ whoami' },
+    { type:'plain', text:'Muttu Kanabur — SDET, Quality Engineering' },
+    { type:'gap' },
+    { type:'prompt', text:'$ run coverage --check' },
+    { type:'pass', text:'Java + Selenium WebDriver, 2+ yrs' },
+    { type:'pass', text:'Playwright automation, in progress' },
+    { type:'pass', text:'Page Object Model architecture' },
+    { type:'pass', text:'TestNG data-driven suites' },
+    { type:'pass', text:'Regression, E2E, smoke &amp; sanity' },
+    { type:'pass', text:'AWS Certified Cloud Practitioner' },
+    { type:'summary', text:'6 passed · 0 failed · 0 skipped' },
+  ];
+
+  const termBody = document.getElementById('termBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderLine(l){
+    if(l.type === 'gap'){
+      const div = document.createElement('div');
+      div.style.height = '8px';
+      return div;
+    }
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    if(l.type === 'prompt'){
+      div.innerHTML = `<span class="term-prompt">${l.text}</span>`;
+    } else if(l.type === 'pass'){
+      div.className += ' term-pass';
+      div.innerHTML = l.text;
+    } else if(l.type === 'summary'){
+      div.innerHTML = `<span class="term-summary">${l.text}</span>`;
+    } else {
+      div.innerHTML = `<span class="term-comment">${l.text}</span>`;
+    }
+    return div;
+  }
+
+  if(reduceMotion){
+    lines.forEach(l => termBody.appendChild(renderLine(l)));
+    const cur = document.createElement('span');
+    cur.className = 'cursor';
+    termBody.appendChild(cur);
+  } else {
+    let i = 0;
+    function step(){
+      if(i >= lines.length){
+        const cur = document.createElement('span');
+        cur.className = 'cursor';
+        termBody.appendChild(cur);
+        return;
+      }
+      const el = renderLine(lines[i]);
+      termBody.appendChild(el);
+      i++;
+      setTimeout(step, lines[i-1] && lines[i-1].type === 'gap' ? 80 : 220);
+    }
+    step();
+  }
+
+  // --- Scroll reveal ---
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+
+  // --- Show more / show less on suites ---
+  document.querySelectorAll('.suite-more').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const suite = btn.closest('.suite');
+      const extras = suite.querySelectorAll('.suite-extra');
+      const isOpen = extras[0] && extras[0].classList.contains('open');
+      extras.forEach(li=>li.classList.toggle('open', !isOpen));
+      btn.textContent = isOpen ? 'show more ↓' : 'show less ↑';
+    });
+  });
+</script>
+
+</body>
+</html>
